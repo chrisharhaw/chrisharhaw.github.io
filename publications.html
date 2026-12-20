@@ -17,6 +17,7 @@ permalink: /publications/
     <h2><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
     <p class="pub__authors">{{ p.authors | replace: "C. Harvey-Hawes", "<strong>C. Harvey-Hawes</strong>" }}</p>
     <p class="pub__venue">{{ p.venue }}{% if p.citation != "" %}, {{ p.citation }}{% endif %}</p>
+    {%- if p.role %}<p class="pub__role">{{ p.role }}</p>{% endif %}
     <details>
       <summary>Abstract</summary>
       <div class="pub__abstract">{{ p.content }}</div>

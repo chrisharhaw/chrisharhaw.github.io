@@ -78,7 +78,7 @@ redirect_from:
     {%- for p in pubs %}
     <li>{{ p.authors | replace: "C. Harvey-Hawes", "<strong>C. Harvey-Hawes</strong>" }} ({{ p.date | date: "%Y" }}).
       <a href="{{ p.url | relative_url }}">{{ p.title }}</a>. <i>{{ p.venue }}</i>{% if p.citation != "" %}, {{ p.citation }}{% endif %}.
-      {% if p.arxiv != "" %}<span class="muted">arXiv:{{ p.arxiv }}</span>{% endif %}</li>
+      {% if p.arxiv != "" %}<span class="muted">arXiv:{{ p.arxiv }}</span>{% endif %}{% if p.role %} · <em>{{ p.role }}</em>{% endif %}</li>
     {%- endfor %}
   </ol>
 </section>

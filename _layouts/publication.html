@@ -6,6 +6,7 @@ layout: default
     <span class="kicker">{{ page.venue }} · {{ page.date | date: "%B %Y" }}</span>
     <h1>{{ page.title }}</h1>
     <p class="pub__authors">{{ page.authors | replace: "C. Harvey-Hawes", "<strong>C. Harvey-Hawes</strong>" }}{% if page.citation and page.citation != "" %} · <i>{{ page.venue_short }}</i> {{ page.citation }}{% endif %}</p>
+    {%- if page.role %}<p class="pub__role">{{ page.role }}</p>{% endif %}
     {% include pub-links.html pub=page %}
   </header>
   <div class="prose">
