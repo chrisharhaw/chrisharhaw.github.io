@@ -8,7 +8,7 @@ date: 2026-12-18
 doi: ""
 arxiv: "2612.15663"
 pdf: ""
-art: "spiral"
+art: "rotation"
 ---
 
 A community white paper on the status and prospects of Modified Newtonian Dynamics (MOND), arising from the Lorentz Center workshop *MOND: Alternative paths in the dark matter problem* (Leiden, 2025). See the [arXiv listing](https://arxiv.org/abs/2612.15663) for the full abstract and author list.

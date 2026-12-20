@@ -266,6 +266,76 @@
         g.beginPath(); g.ellipse(cx, cy, m * 0.065 * i, m * 0.06 * i, 0, 0, 6.2832); g.stroke();
       }
       blob(cx, cy, m * 0.09, m * 0.09, 0, "10,10,20", 1);
+    } else if (kind === "contours") { // posterior contours: two cosmologies compared (corner plot)
+      g.strokeStyle = "rgba(20,20,20,.9)"; g.lineWidth = m * 0.025;
+      g.beginPath(); g.moveTo(w * 0.12, h * 0.08); g.lineTo(w * 0.12, h * 0.88); g.lineTo(w * 0.94, h * 0.88); g.stroke();
+      function ell(x, y, a, b, rot, rgb, alpha, fill) {
+        g.save(); g.translate(x, y); g.rotate(rot); g.beginPath(); g.ellipse(0, 0, a, b, 0, 0, 6.2832);
+        if (fill) { g.fillStyle = "rgba(" + rgb + "," + alpha + ")"; g.fill(); }
+        else { g.strokeStyle = "rgba(" + rgb + "," + alpha + ")"; g.lineWidth = m * 0.035; g.stroke(); }
+        g.restore();
+      }
+      ell(w * 0.42, h * 0.56, m * 0.27, m * 0.11, -0.7, "45,115,210", 0.35, true);
+      ell(w * 0.42, h * 0.56, m * 0.15, m * 0.06, -0.7, "45,115,210", 0.9, true);
+      ell(w * 0.64, h * 0.4, m * 0.24, m * 0.1, -0.45, "215,50,60", 0.9, false);
+      ell(w * 0.64, h * 0.4, m * 0.13, m * 0.05, -0.45, "215,50,60", 0.95, true);
+      g.fillStyle = "rgba(20,20,20,.9)";
+      for (var tk = 0; tk < 4; tk++) { g.fillRect(w * (0.3 + tk * 0.18), h * 0.88, m * 0.02, m * 0.05); g.fillRect(w * 0.08, h * (0.2 + tk * 0.18), m * 0.05, m * 0.02); }
+    } else if (kind === "disclens") { // an inclined disc galaxy lensing a background source into arcs
+      stars(18);
+      blob(cx, cy, m * 0.36, m * 0.13, -0.5, "80,140,215", 0.45);
+      blob(cx, cy, m * 0.3, m * 0.055, -0.5, "45,105,200", 0.95);
+      blob(cx, cy, m * 0.08, m * 0.06, -0.5, "235,165,30", 1);
+      g.save(); g.translate(cx, cy); g.rotate(-0.5); g.lineCap = "round";
+      g.strokeStyle = "rgba(215,50,60,.95)"; g.lineWidth = m * 0.055;
+      g.beginPath(); g.ellipse(0, 0, m * 0.3, m * 0.36, 0, -2.1, -1.05); g.stroke();
+      g.beginPath(); g.ellipse(0, 0, m * 0.3, m * 0.36, 0, 1.05, 2.1); g.stroke();
+      g.lineWidth = m * 0.04;
+      g.beginPath(); g.ellipse(0, 0, m * 0.3, m * 0.36, 0, -0.25, 0.25); g.stroke();
+      g.beginPath(); g.ellipse(0, 0, m * 0.3, m * 0.36, 0, 2.9, 3.4); g.stroke();
+      g.restore();
+    } else if (kind === "memory") { // a shockwave front passes a black hole and leaves test paths shifted
+      var fx = w * 0.5;
+      g.fillStyle = "rgba(215,50,60,.35)"; g.fillRect(fx - m * 0.05, 0, m * 0.1, h);
+      g.fillStyle = "rgba(215,50,60,.95)"; g.fillRect(fx - m * 0.015, 0, m * 0.03, h);
+      g.strokeStyle = "rgba(45,110,205,.95)"; g.lineWidth = m * 0.03; g.lineCap = "round";
+      for (var ln = 0; ln < 5; ln++) {
+        var y0 = h * (0.16 + ln * 0.17), shift = (y0 - cy) * 0.35;
+        g.beginPath(); g.moveTo(w * 0.04, y0); g.lineTo(fx, y0); g.lineTo(w * 0.96, y0 - shift); g.stroke();
+      }
+      g.strokeStyle = "rgba(225,130,25,.9)"; g.lineWidth = m * 0.025;
+      g.beginPath(); g.ellipse(w * 0.27, cy, m * 0.11, m * 0.08, 0, 0, 6.2832); g.stroke();
+      g.fillStyle = "#000"; g.beginPath(); g.arc(w * 0.27, cy, m * 0.06, 0, 6.2832); g.fill();
+    } else if (kind === "lightcurve") { // TESS light curve: a fast early rise, with the gamma-ray flash marked
+      g.strokeStyle = "rgba(20,20,20,.9)"; g.lineWidth = m * 0.022;
+      g.beginPath(); g.moveTo(w * 0.1, h * 0.08); g.lineTo(w * 0.1, h * 0.88); g.lineTo(w * 0.95, h * 0.88); g.stroke();
+      var t0 = w * 0.34;
+      g.fillStyle = "rgba(215,50,60,.25)"; g.fillRect(t0 - m * 0.035, h * 0.08, m * 0.07, h * 0.8);
+      g.fillStyle = "rgba(215,50,60,.95)"; g.fillRect(t0 - m * 0.012, h * 0.08, m * 0.024, h * 0.8);
+      for (var pt = 0; pt < 34; pt++) {
+        var tx = w * (0.13 + pt * 0.024), tt = Math.max(0, (tx - t0) / (w * 0.5));
+        var fy = h * (0.84 - 0.66 * Math.pow(Math.min(1, tt), 1.4) + (tt > 1 ? 0 : 0)) + (rnd() - 0.5) * m * 0.04;
+        g.fillStyle = "rgba(45,110,205,.95)"; g.beginPath(); g.arc(tx, fy, m * 0.026, 0, 6.2832); g.fill();
+      }
+      g.fillStyle = "rgba(235,165,30,1)"; g.beginPath();
+      g.moveTo(t0, h * 0.12); g.lineTo(t0 + m * 0.07, h * 0.22); g.lineTo(t0, h * 0.32); g.lineTo(t0 - m * 0.07, h * 0.22); g.fill();
+    } else if (kind === "rotation") { // a galaxy rotation curve: flat data against the falling Newtonian prediction
+      g.strokeStyle = "rgba(20,20,20,.9)"; g.lineWidth = m * 0.022;
+      g.beginPath(); g.moveTo(w * 0.1, h * 0.08); g.lineTo(w * 0.1, h * 0.88); g.lineTo(w * 0.95, h * 0.88); g.stroke();
+      g.strokeStyle = "rgba(215,50,60,.95)"; g.lineWidth = m * 0.035; g.setLineDash([m * 0.06, m * 0.04]);
+      g.beginPath();
+      for (var r = 0; r <= 1.0001; r += 0.02) {
+        var vx = w * (0.1 + 0.85 * r), vn = r < 0.2 ? r / 0.2 : Math.pow(0.2 / r, 0.5);
+        var vy = h * (0.88 - 0.62 * vn);
+        if (r === 0) g.moveTo(vx, vy); else g.lineTo(vx, vy);
+      }
+      g.stroke(); g.setLineDash([]);
+      for (var dp = 0; dp < 11; dp++) {
+        var rr2 = 0.05 + dp * 0.09, vv = 1 - Math.exp(-rr2 / 0.09), px = w * (0.1 + 0.85 * rr2), py = h * (0.88 - 0.62 * vv);
+        g.strokeStyle = "rgba(45,110,205,.9)"; g.lineWidth = m * 0.015;
+        g.beginPath(); g.moveTo(px, py - m * 0.05); g.lineTo(px, py + m * 0.05); g.stroke();
+        g.fillStyle = "rgba(45,110,205,1)"; g.beginPath(); g.arc(px, py, m * 0.028, 0, 6.2832); g.fill();
+      }
     } else if (kind === "burst") { // a supernova: hot core, shock shell and ejecta
       stars(35);
       blob(cx, cy, m * 0.46, m * 0.46, 0, "200,60,30", 0.35);
@@ -304,8 +374,12 @@
         g.fillStyle = rnd() < 0.3 ? "rgba(220,160,20,1)" : "rgba(45,110,205,1)";
         g.beginPath(); g.arc(a[0], a[1], m * 0.055, 0, 6.2832); g.fill();
       }); });
-    } else { // "triple": a hierarchical triple of black holes with accretion glow
-      stars(40);
+    } else { // "triple": a hierarchical triple of black holes, with a Gaussian beam bending past them
+      stars(25);
+      for (var bt = 0; bt <= 1; bt += 0.02) { // the beam: a ray with a finite, spreading Gaussian width
+        var bx = w * (0.02 + 0.96 * bt), by = h * (0.86 - 0.5 * bt + 0.28 * Math.sin(bt * 3.1));
+        blob(bx, by, m * (0.05 + 0.07 * bt), m * (0.05 + 0.07 * bt), 0, "45,115,210", 0.28);
+      }
       g.strokeStyle = "rgba(60,60,60,.35)"; g.lineWidth = 1.2; g.setLineDash([3, 3]);
       g.beginPath(); g.ellipse(cx * 0.92, cy, m * 0.38, m * 0.2, 0.25, 0, 6.2832); g.stroke();
       g.beginPath(); g.ellipse(cx * 0.62, cy * 0.84, m * 0.09, m * 0.06, 0.25, 0, 6.2832); g.stroke();
