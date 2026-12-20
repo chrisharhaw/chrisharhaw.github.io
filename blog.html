@@ -1,0 +1,20 @@
+---
+title: "Blog"
+deck: "Notes on interpretability, switching fields, and the occasional piece of physics."
+wrapper: "narrow"
+permalink: /blog/
+---
+{%- if site.posts.size > 0 %}
+<ul class="entries post-list">
+  {%- for post in site.posts %}
+  <li class="entry">
+    <a class="entry__title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    <p class="entry__meta">{{ post.date | date: "%-d %B %Y" }}</p>
+    <p>{{ post.subtitle | default: post.excerpt | strip_html | truncatewords: 40 }}</p>
+  </li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<p class="empty-note">Nothing here yet.</p>
+{%- endif %}
+<p class="muted" style="margin-top:2rem"><a href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS</a></p>

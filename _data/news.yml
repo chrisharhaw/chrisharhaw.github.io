@@ -1,0 +1,19 @@
+# Short dated updates for the "News" list on the homepage, newest first.
+# `text` may contain simple HTML links.
+- date: "Oct 2026"
+  text: >-
+    Attended the Iliad Intensive at Mox, San Francisco: a month-long workshop on the
+    mathematical foundations of AI and AI safety.
+- date: "Sep 2026"
+  text: >-
+    Began a SPAR Research Fellowship on model diffing, mentored by Dr Yuxiao Li.
+- date: "Nov 2025"
+  text: >-
+    <a href="/publications/2025-mond-disc-lensing/">A Novel Test for MOND: Gravitational Lensing by Disk Galaxies</a>
+    published in The Astrophysical Journal.
+- date: "Sep 2025"
+  text: >-
+    Invited talk at the Lorentz Center workshop on MOND, Leiden.
+- date: "2025"
+  text: >-
+    Completed my PhD in mathematical physics at the University of Canterbury.

@@ -1,0 +1,94 @@
+---
+title: "Research"
+deck: "What changes inside a model when it is fine-tuned, and can our tools tell? Plus the physics that came before."
+wrapper: "research"
+math: true
+permalink: /research/
+---
+{%- assign cv = site.data.cv -%}
+{%- assign spar = cv.ai_safety | where: "title", "SPAR Research Fellow" | first -%}
+<div class="prose">
+  <p>I work on technical AI safety, with a focus on interpretability. Fine-tune a language model and something
+    changes inside it; knowing <i>what</i> changed, and whether our tools can reliably tell, matters if we want
+    to trust what a model has learned. I approach this the way I approached physics: build careful models, test
+    them against ground truth, and look hardest at where they fail.</p>
+</div>
+
+<h2 class="section-title">Current project</h2>
+<div class="project">
+  <div class="prose">
+    <h3>{{ spar.project }}</h3>
+    <p class="muted" style="margin-top:0">SPAR Research Fellowship · {{ spar.when }} · mentored by Dr Yuxiao Li</p>
+    <p>I’m benchmarking model-diffing methods on how well they recover what a model was fine-tuned on. For each
+      method I compare the activation subspaces it identifies between a base and a fine-tuned model, and test how
+      reliably it can distinguish the fine-tuning topic.</p>
+  </div>
+  <aside class="box">
+    <h4 class="box__title">Methods compared</h4>
+    <ul class="ticklist">
+      <li>Activation differences</li>
+      <li>Sparse auto-encoders</li>
+      <li>Crosscoders</li>
+      <li>J-lens diffing</li>
+    </ul>
+  </aside>
+</div>
+
+<h2 class="section-title">AI safety training</h2>
+<div class="cards">
+  {%- for a in cv.ai_safety %}{% if a.title != "SPAR Research Fellow" %}
+  <div>
+    <span class="label">{{ a.when }} · {{ a.org }}</span>
+    <h3>{{ a.title }}</h3>
+    <p>{{ a.details }}</p>
+  </div>
+  {%- endif %}{% endfor %}
+</div>
+
+<h2 class="section-title">Background in physics</h2>
+<div class="prose"><p>My physics research used strong gravitational lensing (the bending of light by mass) to test
+  dark matter, dark energy and modified gravity. Much of it was statistical: Bayesian inference and model
+  comparison to disentangle competing explanations of the same data.</p></div>
+<div class="cards" style="margin-top:1.4rem">
+  <div>
+    <span class="label">MNRAS 2024</span>
+    <h3>Lens models vs. cosmology</h3>
+    <p>Separating lens mass models from cosmological inference, comparing ΛCDM with the non-FLRW timescape cosmology.</p>
+  </div>
+  <div>
+    <span class="label">ApJ 2025</span>
+    <h3>Disc galaxy lensing in MOND</h3>
+    <p>MOND predicts a “phantom” dark-matter disc and far more lensing disc galaxies, which upcoming surveys can test.</p>
+  </div>
+  <div>
+    <span class="label">Phys. Rev. D 2025</span>
+    <h3>Kerr–Newman memory effect</h3>
+    <p>The permanent imprint gravitational shockwaves leave on charged, rotating black holes.</p>
+  </div>
+  <div>
+    <span class="label">Postdoc, CFT PAS</span>
+    <h3>Lensing by triple black holes</h3>
+    <p>Julia codes solving systems of ODEs for strong-field lensing in hierarchical triple black hole systems.</p>
+  </div>
+</div>
+<p style="margin-top:1.4rem"><a href="{{ '/publications/' | relative_url }}">Publications →</a> &nbsp; <a href="{{ '/talks/' | relative_url }}">Talks →</a></p>
+
+<h2 class="section-title">A small interactive</h2>
+<div class="lab">
+  <figure class="plate" data-lens="field" data-cell="4">
+    <div class="plate__frame">
+      <canvas role="img" aria-label="Interactive simulation of background galaxies lensed by a foreground point mass"></canvas>
+    </div>
+    <figcaption>Background galaxies seen through a point-mass lens. Move your cursor to steer it.</figcaption>
+    <div class="plate__actions">
+      <button class="chip" type="button" data-mass>Lens mass: medium</button>
+    </div>
+  </figure>
+  <div class="prose">
+    <p>Each halftone dot is traced back through the point-mass lens equation</p>
+    <p>\[ \boldsymbol\beta = \boldsymbol\theta - \theta_E^2\,\frac{\boldsymbol\theta}{|\boldsymbol\theta|^2} \]</p>
+    <p>and inked by the brightness of the source at \(\boldsymbol\beta\). Because lensing conserves surface
+      brightness, that alone produces arcs, multiple images and Einstein rings of radius \(\theta_E\) (dashed).
+      The portrait on the <a href="{{ '/' | relative_url }}">home page</a> works the same way.</p>
+  </div>
+</div>

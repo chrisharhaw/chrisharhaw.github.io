@@ -1,0 +1,7 @@
+{%- assign p = include.pub -%}
+<div class="linkrow">
+  {%- if p.pdf and p.pdf != "" %}<a class="chip" href="{{ p.pdf | relative_url }}">PDF</a>{% endif %}
+  {%- if p.doi and p.doi != "" %}<a class="chip" href="https://doi.org/{{ p.doi }}">Journal</a>{% endif %}
+  {%- if p.arxiv and p.arxiv != "" %}<a class="chip" href="https://arxiv.org/abs/{{ p.arxiv }}">arXiv</a>{% endif %}
+  {%- if p.bibtex and p.bibtex != "" %}<a class="chip" href="{{ p.bibtex | relative_url }}">BibTeX</a>{% endif %}
+</div>

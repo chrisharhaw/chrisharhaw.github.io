@@ -1,0 +1,122 @@
+---
+title: "Christopher Harvey-Hawes"
+deck: "AI Safety Researcher · PhD in Mathematical Physics · London, UK"
+wrapper: "cv"
+permalink: /cv/
+redirect_from:
+  - /resume/
+---
+{%- assign cv = site.data.cv -%}
+{%- assign pubs = site.publications | sort: "date" | reverse -%}
+{%- assign talks = site.talks | sort: "date" | reverse -%}
+<p class="print-only" style="text-align:center">{{ site.author.email }} · {{ site.url | remove: "https://" }}</p>
+<div class="cv-actions">
+  <button class="btn" type="button" data-print>{% include icon.html name="print" %}Print / save as PDF</button>
+  {% if site.links.cv_pdf != "" %}<a class="btn btn--ghost" href="{{ site.links.cv_pdf | relative_url }}">{% include icon.html name="doc" %}Download PDF</a>{% endif %}
+</div>
+
+<section>
+  <h2>Profile</h2>
+  <p style="margin:0">{{ cv.summary }}</p>
+</section>
+
+<section>
+  <h2>AI Safety &amp; ML</h2>
+  <div>
+    {%- for a in cv.ai_safety %}
+    <div class="cv-item">
+      <span class="cv-item__what">{{ a.title }}</span><span class="cv-item__when">{{ a.when }}</span>
+      <span class="cv-item__where">{{ a.org }}</span>
+      {% if a.project %}<span class="cv-item__details"><b>Project:</b> <i>{{ a.project }}</i></span>{% endif %}
+      <span class="cv-item__details">{{ a.details }}</span>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <div>
+    {%- for p in cv.positions %}
+    <div class="cv-item">
+      <span class="cv-item__what">{{ p.title }}</span><span class="cv-item__when">{{ p.dates }}</span>
+      <span class="cv-item__where">{{ p.org }}, {{ p.place }}</span>
+      {% if p.bullets %}<ul class="cv-item__details cv-bullets">{% for b in p.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div>
+    {%- for e in cv.education %}
+    <div class="cv-item">
+      <span class="cv-item__what">{{ e.degree }}</span><span class="cv-item__when">{{ e.dates }}</span>
+      <span class="cv-item__where">{{ e.org }}, {{ e.place }}</span>
+      {% if e.details %}<span class="cv-item__details">{{ e.details }}</span>{% endif %}
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <dl class="facts cv-skills">
+    {%- for s in cv.skills %}<dt>{{ s.label }}</dt><dd>{{ s.text }}</dd>{% endfor %}
+  </dl>
+</section>
+
+<section>
+  <h2>Research interests</h2>
+  <ul class="cv-interests">{% for i in cv.interests %}<li>{{ i }}</li>{% endfor %}</ul>
+</section>
+
+<section>
+  <h2>Publications</h2>
+  <ol reversed>
+    {%- for p in pubs %}
+    <li>{{ p.authors | replace: "C. Harvey-Hawes", "<strong>C. Harvey-Hawes</strong>" }} ({{ p.date | date: "%Y" }}).
+      <a href="{{ p.url | relative_url }}">{{ p.title }}</a>. <i>{{ p.venue }}</i>{% if p.citation != "" %}, {{ p.citation }}{% endif %}.
+      {% if p.arxiv != "" %}<span class="muted">arXiv:{{ p.arxiv }}</span>{% endif %}</li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<section>
+  <h2>Talks</h2>
+  <div>
+    {%- for t in talks %}
+    <div class="cv-item">
+      <span class="cv-item__what" style="font-size:.98rem">“{{ t.title }}”</span><span class="cv-item__when">{{ t.date | date: "%b %Y" }}</span>
+      <span class="cv-item__where">{{ t.type }}, {{ t.venue }}, {{ t.location }}</span>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+{%- for s in cv.extra_sections %}
+<section>
+  <h2>{{ s.title }}</h2>
+  <div>
+    {%- for i in s.items %}
+    <div class="cv-item">
+      <span class="cv-item__what" style="font-size:.98rem">{{ i.what }}</span><span class="cv-item__when">{{ i.when }}</span>
+      {% if i.where %}<span class="cv-item__where">{{ i.where }}</span>{% endif %}
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+{%- endfor %}
+
+<section>
+  <h2>Contact</h2>
+  <ul class="cv-contact">
+    <li>Email: <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
+    <li>Web: <a href="{{ site.url }}">{{ site.url | remove: "https://" }}</a></li>
+    {% if site.links.github != "" %}<li>GitHub: <a href="https://github.com/{{ site.links.github }}">{{ site.links.github }}</a></li>{% endif %}
+    {% if site.links.orcid != "" %}<li>ORCID: <a href="{{ site.links.orcid }}">{{ site.links.orcid | split: "/" | last }}</a></li>{% endif %}
+    {% if site.links.googlescholar != "" %}<li><a href="{{ site.links.googlescholar }}">Google Scholar</a></li>{% endif %}
+    {% if site.links.inspire != "" %}<li><a href="{{ site.links.inspire }}">INSPIRE-HEP</a></li>{% endif %}
+  </ul>
+</section>

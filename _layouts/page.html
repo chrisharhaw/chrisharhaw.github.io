@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<header class="page-head">
+  <h1>{{ page.title }}</h1>
+  {% if page.deck %}<p class="deck">{{ page.deck }}</p>{% endif %}
+</header>
+<div class="{{ page.wrapper | default: 'prose' }}">
+  {{ content }}
+</div>

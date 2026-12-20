@@ -1,0 +1,14 @@
+{%- comment -%} Profile links. Pass list_class to style; set show_email=false to omit email. {%- endcomment -%}
+<ul class="{{ include.list_class }}">
+  {%- unless include.show_email == false %}
+  <li>{% include icon.html name="email" %}<a href="mailto:{{ site.author.email }}">{% if include.long %}{{ site.author.email }}{% else %}Email{% endif %}</a>{% if include.long %}<button class="copy-btn" type="button" data-copy="{{ site.author.email }}" aria-label="Copy email address" title="Copy">{% include icon.html name="copy" %}</button>{% endif %}</li>
+  {%- endunless %}
+  {%- if site.links.github != "" %}<li>{% include icon.html name="github" %}<a href="https://github.com/{{ site.links.github }}">GitHub</a></li>{% endif %}
+  {%- if site.links.twitter != "" %}<li>{% include icon.html name="twitter" %}<a href="https://x.com/{{ site.links.twitter }}">X / Twitter</a></li>{% endif %}
+  {%- if site.links.bluesky != "" %}<li>{% include icon.html name="bluesky" %}<a href="https://bsky.app/profile/{{ site.links.bluesky }}">Bluesky</a></li>{% endif %}
+  {%- if site.links.googlescholar != "" %}<li>{% include icon.html name="scholar" %}<a href="{{ site.links.googlescholar }}">Google Scholar</a></li>{% endif %}
+  {%- if site.links.linkedin != "" %}<li>{% include icon.html name="linkedin" %}<a href="{{ site.links.linkedin }}">LinkedIn</a></li>{% endif %}
+  {%- if site.links.orcid != "" %}<li>{% include icon.html name="orcid" %}<a href="{{ site.links.orcid }}">ORCID</a></li>{% endif %}
+  {%- if site.links.inspire != "" %}<li>{% include icon.html name="inspire" %}<a href="{{ site.links.inspire }}">INSPIRE-HEP</a></li>{% endif %}
+  {%- if include.rss %}<li>{% include icon.html name="rss" %}<a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>{% endif %}
+</ul>

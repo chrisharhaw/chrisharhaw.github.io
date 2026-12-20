@@ -1,0 +1,20 @@
+---
+title: "Talks"
+deck: "Conference talks, invited seminars and outreach."
+wrapper: "narrow"
+permalink: /talks/
+---
+{%- assign talks = site.talks | sort: "date" | reverse -%}
+<table class="listing">
+  <thead><tr><th>Date</th><th>Talk</th><th>Where</th></tr></thead>
+  <tbody>
+  {%- for t in talks %}
+    <tr>
+      <td class="listing__date">{{ t.date | date: "%b %Y" }}</td>
+      <td class="listing__title"><a href="{{ t.url | relative_url }}">{{ t.title }}</a><span class="listing__type">{{ t.type }}</span></td>
+      <td class="listing__where"><i>{{ t.venue }}</i>{{ t.location }}</td>
+    </tr>
+  {%- endfor %}
+  </tbody>
+</table>
+<p class="muted" style="margin-top:2rem">Happy to give talks on interpretability, model diffing or moving from physics into AI safety. <a href="mailto:{{ site.author.email }}?subject=Talk%20invitation">Get in touch</a>.</p>

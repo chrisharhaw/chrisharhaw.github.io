@@ -1,0 +1,101 @@
+# ---------------------------------------------------------------------------
+#  CV data. This feeds the /cv/ page, the front page and the research page.
+#  Publications and talks are pulled in automatically from _publications
+#  and _talks, so you never need to list them twice.
+#  Text fields may contain simple HTML such as <em> or <a href="...">.
+# ---------------------------------------------------------------------------
+
+summary: >-
+  Postdoctoral researcher in gravitational physics transitioning into
+  technical AI safety research. Currently researching model diffing through
+  SPAR, building on experience in statistical inference and Bayesian
+  modelling.
+
+# What the front page's "Research Beat" box lists.
+interests:
+  - Mechanistic interpretability
+  - Model diffing (SAEs, crosscoders)
+  - Mathematical foundations of AI safety
+  - Bayesian inference & model comparison
+  - Numerical modelling & simulation
+
+# AI safety & ML milestones, newest first. Shown on the front page,
+# the research page and at the top of the CV.
+ai_safety:
+  - when: "Oct 2026"
+    title: "Iliad Intensive"
+    org: "Mox, San Francisco (USA)"
+    details: >-
+      Competitively selected, month-long workshop on the mathematical
+      foundations of AI and AI safety.
+  - when: "Sep – Dec 2026"
+    title: "SPAR Research Fellow"
+    org: "Mentor: Dr Yuxiao Li (remote)"
+    project: "Spot the Difference: Model Diffing with the New Interpretability Toolkit"
+    details: >-
+      Benchmarking model-diffing methods (activation differences, sparse
+      auto-encoders, crosscoders and J-lens diffing) on how well they recover
+      what a model was fine-tuned on. Compares the activation subspaces that
+      different diffing methods identify between base and fine-tuned models,
+      and tests how reliably each can distinguish the fine-tuning topic.
+
+positions:
+  - title: "Postdoctoral Researcher"
+    org: "Center for Theoretical Physics, Polish Academy of Sciences"
+    place: "Warsaw, Poland"
+    dates: "2026 – present"
+    bullets:
+      - >-
+        Developed scientific Julia codes, numerically solving complex systems
+        of ODEs, to investigate strong-field gravitational lensing in
+        hierarchical triple black hole systems.
+      - >-
+        Mentored students through summer internship projects, including one on
+        hierarchical inference models in strong lensing for cosmological
+        parameter estimation.
+  - title: "Integration Test Engineer"
+    org: "ClearCom"
+    place: "Cambridge, UK"
+    dates: "2025"
+    bullets:
+      - "Developed and maintained production-style Python code within a large existing codebase."
+      - >-
+        Developed automated integration tests with PyTest, and worked on manual
+        testing of software and hardware in debugging workflows.
+
+education:
+  - degree: "PhD, Mathematical Physics"
+    short: "PhD"
+    org: "University of Canterbury"
+    place: "Christchurch, New Zealand"
+    dates: "2020 – 2025"
+    year: "2025"
+    details: >-
+      Thesis: <em>Strong Gravitational Lensing and its Applications in
+      Cosmology</em>. Supervisor: Prof. David L. Wiltshire. Funded by a UC
+      Doctoral Scholarship. Implemented Bayesian inference and
+      model-comparison pipelines using MCMC and nested sampling.
+  - degree: "MPhys, Physics (First class with honours)"
+    short: "MPhys"
+    org: "University of Southampton"
+    place: "Southampton, UK"
+    dates: "2016 – 2020"
+    year: "2020"
+    details: >-
+      Thesis: <em>Vector-Like Quarks and the Higgs Mechanism</em>.
+      Supervisor: Prof. Elena Accomando.
+
+skills:
+  - label: "Languages"
+    text: "Python (PyTorch, emcee, PyMultiNest, dynesty, PyTest, numba, pandas), Julia (DifferentialEquations.jl, Optim.jl), Git, Linux, LaTeX"
+  - label: "Methods"
+    text: "Bayesian inference, MCMC, Bayesian model comparison, numerical ODE/PDE solving, signal processing, parallel computing / HPC"
+
+# Add more sections freely, e.g.:
+#
+# extra_sections:
+#   - title: "Awards & Funding"
+#     items:
+#       - what: "UC Doctoral Scholarship"
+#         where: "University of Canterbury"
+#         when: "2020 – 2025"
