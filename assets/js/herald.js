@@ -284,8 +284,12 @@
       ctx.strokeStyle = red; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
       ctx.beginPath(); ctx.arc(L.x, L.y, thetaE, 0, 6.2832); ctx.stroke();
       ctx.setLineDash([]); ctx.fillStyle = red;
-      ctx.font = "italic 13px 'Playfair Display', Georgia, serif";
-      ctx.fillText("θE", L.x + thetaE * 0.72 + 4, L.y - thetaE * 0.72 - 4);
+      var lx = L.x + thetaE * 0.72 + 4, ly = L.y - thetaE * 0.72 - 4;
+      ctx.font = "italic 14px 'Playfair Display', Georgia, serif";
+      ctx.fillText("θ", lx, ly);
+      var tw = ctx.measureText("θ").width;
+      ctx.font = "italic 9.5px 'Playfair Display', Georgia, serif";
+      ctx.fillText("E", lx + tw + 0.5, ly + 3.5);
       ctx.restore();
     }
   };

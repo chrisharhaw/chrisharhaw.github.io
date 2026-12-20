@@ -6,9 +6,8 @@
 
 title: "Christopher Harvey-Hawes"
 description: >-
-  Christopher Harvey-Hawes is a technical AI safety researcher working on
-  interpretability and model diffing, moving into the field from
-  gravitational physics (PhD, strong lensing and cosmology).
+  Christopher Harvey-Hawes is a technical AI safety researcher with a
+  background in gravitational physics (PhD, strong lensing and cosmology).
 url: "https://chrisharhaw.github.io"
 baseurl: ""
 lang: en-GB
@@ -19,7 +18,7 @@ author:
   short_name: "Chris"
   pronouns: "he/him"
   role: "AI Safety Researcher"
-  tagline: "AI safety researcher, formerly a gravitational physicist"
+  tagline: "AI safety researcher, background in gravitational physics"
   employer: "Center for Theoretical Physics, Polish Academy of Sciences"
   employer_short: "CFT PAS"
   employer_url: "https://www.cft.edu.pl"
@@ -34,7 +33,6 @@ links:
   bluesky: ""            # e.g. "yourname.bsky.social"
   linkedin: "https://www.linkedin.com/in/christopher-harvey-hawes/"
   googlescholar: "https://scholar.google.com/citations?user=eX7jGkgAAAAJ&hl=en"
-  inspire: "https://inspirehep.net/authors/2770008"
   orcid: "https://orcid.org/0009-0002-6751-2695"
   arxiv: ""              # e.g. "https://arxiv.org/a/harveyhawes_c_1"
   cv_pdf: ""             # put a PDF in /files and set e.g. "/files/cv.pdf"

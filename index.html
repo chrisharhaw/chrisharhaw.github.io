@@ -2,7 +2,7 @@
 layout: default
 title: "Christopher Harvey-Hawes"
 ---
-{%- assign pubs = site.publications | sort: "date" | reverse -%}
+{%- assign pubs = site.publications | where: "selected", true | sort: "date" | reverse -%}
 {%- assign cv = site.data.cv -%}
 <div class="home">
   <aside class="profile">
@@ -24,8 +24,8 @@ title: "Christopher Harvey-Hawes"
   </aside>
 
   <div>
-    <p class="intro">I work on <em>technical AI safety</em>, currently on interpretability and model diffing,
-      after a first career in gravitational physics.</p>
+    <p class="intro">I work on <em>technical AI safety</em>, currently on model diffing, with a background in
+      gravitational physics.</p>
 
     <div class="bio">
       <p>I’m a SPAR Research Fellow, mentored by Dr Yuxiao Li, working on <b>model diffing</b>: benchmarking
@@ -35,9 +35,9 @@ title: "Christopher Harvey-Hawes"
       <p>Before this I was a physicist. My PhD at the University of Canterbury, New Zealand, with Prof. David
         Wiltshire, used strong gravitational lensing to test cosmological models, with Bayesian inference and
         model-comparison pipelines built on MCMC and nested sampling. I’ve since been a postdoc at the Center
-        for Theoretical Physics in Warsaw, writing Julia simulations of lensing by triple black-hole systems,
+        for Theoretical Physics in Warsaw, writing Julia simulations of lensing by hierarchical triple black holes,
         and spent time as an integration test engineer writing production Python at ClearCom.</p>
-      <p>If you’re working on interpretability or would like to collaborate, I’d be glad to hear from you.
+      <p>If you’re working on AI safety or would like to collaborate, I’d be glad to hear from you.
         <a href="{{ '/research/' | relative_url }}">More about my research →</a></p>
     </div>
 

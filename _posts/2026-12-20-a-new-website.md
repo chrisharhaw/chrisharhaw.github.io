@@ -8,8 +8,8 @@ Welcome to the new home of my research on the web. I'm moving from gravitational
 
 <!--more-->
 
-This blog is where longer pieces will appear: notes on interpretability experiments, what I'm learning while switching fields, and the occasional explainer on gravitational lensing.
+This blog is where longer pieces will appear: notes on AI safety experiments, what I'm learning while switching fields, and the occasional explainer on gravitational lensing.
 
-If you'd like to collaborate, invite me to give a talk, or just compare notes on interpretability, [send me an email](mailto:chrish-h@hotmail.co.uk).
+If you'd like to collaborate, invite me to give a talk, or just compare notes on AI safety, [send me an email](mailto:chrish-h@hotmail.co.uk).
 
 > *Note to self: this is a starter post. Edit or delete `_posts/2026-12-20-a-new-website.md` and add your own. See the README for how.*
