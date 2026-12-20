@@ -9,7 +9,10 @@ permalink: /publications/
 <p class="notice">In progress: model diffing with SPAR (2026). See <a href="{{ '/research/' | relative_url }}">Research</a>.</p>
 {%- for p in pubs %}
 <article class="pub">
-  <div class="pub__year">{{ p.date | date: "%Y" }}</div>
+  <div class="pub__side">
+    <div class="pub__year">{{ p.date | date: "%Y" }}</div>
+    {% if p.art %}{% include art.html kind=p.art %}{% endif %}
+  </div>
   <div>
     <h2><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
     <p class="pub__authors">{{ p.authors | replace: "C. Harvey-Hawes", "<strong>C. Harvey-Hawes</strong>" }}</p>

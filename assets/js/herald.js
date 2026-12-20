@@ -84,7 +84,8 @@
     this.fig = figure;
     this.canvas = figure.querySelector("canvas");
     this.ctx = this.canvas.getContext("2d");
-    this.mode = figure.getAttribute("data-lens"); // "photo" | "field"
+    this.mode = figure.getAttribute("data-lens"); // "photo" | "field" | "art"
+    this.art = figure.getAttribute("data-art") || "";
     this.cell = parseFloat(figure.getAttribute("data-cell")) || 4.4;
     this.masses = [0.1, 0.17, 0.26];
     this.massIndex = 1;
@@ -117,7 +118,7 @@
     c.addEventListener("pointerleave", function (e) {
       if (e.pointerType === "touch") return; // a tapped lens stays put
       self.interacting = false;
-      if (self.mode === "photo") self.lens.on = false;
+      if (self.mode !== "field") self.lens.on = false;
       self.kick();
     });
 
@@ -131,7 +132,7 @@
     if (mass) mass.addEventListener("click", function () {
       self.massIndex = (self.massIndex + 1) % self.masses.length;
       mass.textContent = "Lens mass: " + ["light", "medium", "heavy"][self.massIndex];
-      if (self.mode === "photo" && !self.lens.on) {
+      if (self.mode !== "field" && !self.lens.on) {
         self.lens.on = true; self.lens.x = self.lens.tx = self.w * 0.5; self.lens.y = self.lens.ty = self.h * 0.38;
       }
       self.kick();
@@ -180,17 +181,21 @@
       var s = Math.max(w / this.img.width, h / this.img.height);
       var iw = this.img.width * s, ih = this.img.height * s;
       g.drawImage(this.img, (w - iw) / 2, (h - ih) / 2, iw, ih);
+    } else if (this.mode === "art") {
+      paintArt(g, this.art, w, h);
     } else {
-      // A seeded field of background galaxies and a few stars.
+      // A seeded field of background galaxies (warm ellipticals, blue spirals) and stars.
       var rnd = seeded(7);
+      var hues = ["60,40,10", "20,40,110", "120,30,20", "10,30,60"];
       for (var i = 0; i < 46; i++) {
         var x = rnd() * w, y = rnd() * h, a = 4 + rnd() * 16, b = a * (0.35 + rnd() * 0.6);
+        var hue = hues[(rnd() * hues.length) | 0];
         g.save(); g.translate(x, y); g.rotate(rnd() * Math.PI);
         var grd = g.createRadialGradient(0, 0, 0, 0, 0, a);
         var core = 0.55 + rnd() * 0.45;
-        grd.addColorStop(0, "rgba(0,0,0," + core + ")");
-        grd.addColorStop(0.45, "rgba(0,0,0," + core * 0.45 + ")");
-        grd.addColorStop(1, "rgba(0,0,0,0)");
+        grd.addColorStop(0, "rgba(" + hue + "," + core + ")");
+        grd.addColorStop(0.45, "rgba(" + hue + "," + core * 0.45 + ")");
+        grd.addColorStop(1, "rgba(" + hue + ",0)");
         g.scale(1, b / a); g.fillStyle = grd;
         g.beginPath(); g.arc(0, 0, a, 0, Math.PI * 2); g.fill(); g.restore();
       }
@@ -200,19 +205,122 @@
       }
     }
 
-    var data = g.getImageData(0, 0, w, h).data;
-    var lum = new Float32Array(w * h);
-    for (var p = 0, q = 0; p < lum.length; p++, q += 4) {
-      var l = (0.2126 * data[q] + 0.7152 * data[q + 1] + 0.0722 * data[q + 2]) / 255;
-      if (this.mode === "photo") l = Math.min(1, Math.max(0, Math.pow(Math.max(0, (l - 0.42) * 1.55 + 0.6), 0.8)));
-      lum[p] = l;
+    // Colour separation: one plane per ink (cyan, magenta, yellow, black).
+    var data = g.getImageData(0, 0, w, h).data, n = w * h;
+    var C = new Float32Array(n), M = new Float32Array(n), Y = new Float32Array(n), K = new Float32Array(n);
+    var photo = this.mode === "photo";
+    function tone(v) { return Math.min(1, Math.max(0, Math.pow(Math.max(0, (v - 0.42) * 1.55 + 0.6), 0.8))); }
+    for (var p = 0, q = 0; p < n; p++, q += 4) {
+      var r = data[q] / 255, gg = data[q + 1] / 255, bb = data[q + 2] / 255;
+      if (photo) { r = tone(r); gg = tone(gg); bb = tone(bb); }
+      var kk = 1 - Math.max(r, gg, bb), d = 1 - kk || 1;
+      var k2 = kk * 0.85; // partial black: keep colour in the shadows
+      C[p] = (1 - r - kk) / d * (1 - k2) + (kk - k2);
+      M[p] = (1 - gg - kk) / d * (1 - k2) + (kk - k2);
+      Y[p] = (1 - bb - kk) / d * (1 - k2) + (kk - k2);
+      K[p] = k2;
     }
-    this.lum = lum; this.sw = w; this.sh = h;
+    this.planes = { C: C, M: M, Y: Y, K: K };
+    this.lum = K; this.sw = w; this.sh = h;
   };
 
-  Plate.prototype.sample = function (x, y) {
-    if (x < 0 || y < 0 || x >= this.sw || y >= this.sh) return 1;
-    return this.lum[(y | 0) * this.sw + (x | 0)];
+  /* Procedural sources for the small research illustrations. */
+  function paintArt(g, kind, w, h) {
+    var rnd = seeded(kind.length * 31 + 5);
+    function blob(x, y, a, b, rot, rgb, alpha) {
+      g.save(); g.translate(x, y); g.rotate(rot); g.scale(1, b / a);
+      var grd = g.createRadialGradient(0, 0, 0, 0, 0, a);
+      grd.addColorStop(0, "rgba(" + rgb + "," + alpha + ")");
+      grd.addColorStop(0.5, "rgba(" + rgb + "," + alpha * 0.5 + ")");
+      grd.addColorStop(1, "rgba(" + rgb + ",0)");
+      g.fillStyle = grd; g.beginPath(); g.arc(0, 0, a, 0, 6.2832); g.fill(); g.restore();
+    }
+    function stars(nn) {
+      for (var k = 0; k < nn; k++) {
+        g.fillStyle = "rgba(20,20,40," + (0.3 + rnd() * 0.6) + ")";
+        g.beginPath(); g.arc(rnd() * w, rnd() * h, 0.6 + rnd() * 1.3, 0, 6.2832); g.fill();
+      }
+    }
+    var cx = w / 2, cy = h / 2, m = Math.min(w, h);
+    if (kind === "ring") { // an Einstein ring around an elliptical lens
+      stars(30);
+      g.save(); g.translate(cx, cy); g.scale(1, 0.92);
+      g.lineWidth = m * 0.07; g.strokeStyle = "rgba(45,115,210,.85)";
+      g.beginPath(); g.arc(0, 0, m * 0.3, -2.6, 1.9); g.stroke();
+      g.lineWidth = m * 0.045; g.strokeStyle = "rgba(45,115,210,.55)";
+      g.beginPath(); g.arc(0, 0, m * 0.3, 2.2, 3.4); g.stroke();
+      g.restore();
+      blob(cx, cy, m * 0.17, m * 0.13, 0.5, "225,130,25", 0.95);
+    } else if (kind === "disc") { // an inclined disc galaxy with a halo
+      stars(30);
+      blob(cx, cy, m * 0.48, m * 0.3, -0.35, "80,140,215", 0.35);
+      blob(cx, cy, m * 0.42, m * 0.1, -0.35, "45,105,200", 0.9);
+      g.save(); g.translate(cx, cy); g.rotate(-0.35);
+      g.strokeStyle = "rgba(120,40,30,.55)"; g.lineWidth = m * 0.018;
+      g.beginPath(); g.ellipse(0, m * 0.008, m * 0.34, m * 0.035, 0, 0, 6.2832); g.stroke(); g.restore();
+      blob(cx, cy, m * 0.11, m * 0.08, -0.35, "235,165,30", 1);
+    } else if (kind === "wave") { // concentric shells of a gravitational shockwave
+      for (var i = 7; i >= 1; i--) {
+        g.strokeStyle = i % 2 ? "rgba(20,150,120," + (0.15 + 0.1 * i) + ")" : "rgba(215,50,60," + (0.12 + 0.08 * i) + ")";
+        g.lineWidth = m * 0.03;
+        g.beginPath(); g.ellipse(cx, cy, m * 0.065 * i, m * 0.06 * i, 0, 0, 6.2832); g.stroke();
+      }
+      blob(cx, cy, m * 0.09, m * 0.09, 0, "10,10,20", 1);
+    } else if (kind === "burst") { // a supernova: hot core, shock shell and ejecta
+      stars(35);
+      blob(cx, cy, m * 0.46, m * 0.46, 0, "200,60,30", 0.35);
+      for (var e = 0; e < 26; e++) {
+        var th = rnd() * 6.2832, rr = m * (0.18 + rnd() * 0.22);
+        blob(cx + Math.cos(th) * rr, cy + Math.sin(th) * rr, m * 0.06, m * 0.03, th, rnd() < 0.5 ? "210,80,20" : "50,120,210", 0.7);
+      }
+      g.strokeStyle = "rgba(50,120,210,.7)"; g.lineWidth = m * 0.035;
+      g.beginPath(); g.arc(cx, cy, m * 0.33, 0, 6.2832); g.stroke();
+      blob(cx, cy, m * 0.16, m * 0.16, 0, "230,170,20", 1);
+    } else if (kind === "spiral") { // a face-on spiral galaxy
+      stars(30);
+      blob(cx, cy, m * 0.46, m * 0.46, 0, "80,135,210", 0.3);
+      for (var arm = 0; arm < 2; arm++) {
+        for (var t = 0; t < 1; t += 0.025) {
+          var ang = arm * Math.PI + t * 5.2, rad = m * (0.05 + 0.38 * t);
+          blob(cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad * 0.9, m * (0.05 + 0.03 * t), m * 0.03, ang + 1.2,
+            t > 0.4 && (t * 40 | 0) % 3 === 0 ? "200,50,60" : "45,115,210", 0.55);
+        }
+      }
+      blob(cx, cy, m * 0.12, m * 0.12, 0, "200,140,20", 1);
+    } else if (kind === "net") { // a small network: layers of units, a few links lit up
+      var layers = [3, 5, 5, 3], pos = [];
+      layers.forEach(function (nU, li) {
+        pos[li] = [];
+        for (var u = 0; u < nU; u++) pos[li].push([w * (0.14 + 0.24 * li), h * (0.5 + (u - (nU - 1) / 2) * 0.18)]);
+      });
+      for (var li2 = 0; li2 < 3; li2++) pos[li2].forEach(function (a) {
+        pos[li2 + 1].forEach(function (b) {
+          var hot = rnd() < 0.18;
+          g.strokeStyle = hot ? "rgba(200,40,40,.9)" : "rgba(40,60,90,.3)"; g.lineWidth = hot ? m * 0.03 : m * 0.012;
+          g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+        });
+      });
+      pos.forEach(function (layer) { layer.forEach(function (a) {
+        g.fillStyle = rnd() < 0.3 ? "rgba(220,160,20,1)" : "rgba(45,110,205,1)";
+        g.beginPath(); g.arc(a[0], a[1], m * 0.055, 0, 6.2832); g.fill();
+      }); });
+    } else { // "triple": a hierarchical triple of black holes with accretion glow
+      stars(40);
+      g.strokeStyle = "rgba(60,60,60,.35)"; g.lineWidth = 1.2; g.setLineDash([3, 3]);
+      g.beginPath(); g.ellipse(cx * 0.92, cy, m * 0.38, m * 0.2, 0.25, 0, 6.2832); g.stroke();
+      g.beginPath(); g.ellipse(cx * 0.62, cy * 0.84, m * 0.09, m * 0.06, 0.25, 0, 6.2832); g.stroke();
+      g.setLineDash([]);
+      [[cx * 0.62 - m * 0.06, cy * 0.84 - m * 0.02, 0.07], [cx * 0.62 + m * 0.07, cy * 0.84 + m * 0.03, 0.06],
+       [cx * 0.92 + m * 0.36, cy + m * 0.12, 0.09]].forEach(function (bh) {
+        blob(bh[0], bh[1], m * bh[2] * 1.9, m * bh[2] * 1.9, 0, "200,90,20", 0.75);
+        g.fillStyle = "#000"; g.beginPath(); g.arc(bh[0], bh[1], m * bh[2] * 0.55, 0, 6.2832); g.fill();
+      });
+    }
+  }
+
+  Plate.prototype.sample = function (plane, x, y) {
+    if (x < 0 || y < 0 || x >= this.sw || y >= this.sh) return 0;
+    return plane[(y | 0) * this.sw + (x | 0)];
   };
 
   Plate.prototype.kick = function () {
@@ -222,7 +330,7 @@
   };
 
   Plate.prototype.frame = function (t) {
-    if (!this.lum) return;
+    if (!this.planes) return;
     var L = this.lens, again = false;
     // idle drift for the demonstration field
     if (this.mode === "field" && !this.interacting && !reduceMotion && this.visible) {
@@ -240,7 +348,8 @@
   Plate.prototype.draw = function () {
     var ctx = this.ctx, w = this.w, h = this.h, dpr = this.dpr;
     var night = root.getAttribute("data-edition") === "night";
-    var ink = cssVar("--ink") || "#1c1915", paper = cssVar("--paper") || "#f2ead8", red = cssVar("--red") || "#9b2318";
+    // Plates are printed matter: light paper and real inks in both editions.
+    var ink = "#1c1915", paper = night ? "#e6dcc4" : (cssVar("--paper") || "#f2ead8"), red = "#a3291c";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = paper; ctx.fillRect(0, 0, w, h);
 
@@ -248,42 +357,53 @@
     var thetaE = this.masses[this.massIndex] * Math.min(w, h);
     var tE2 = thetaE * thetaE;
     var c = this.cell, half = c / 2, maxR = c * 0.72;
-    var cs = Math.SQRT1_2 * c; // 45° screen, like a real halftone
     var cx = w / 2, cy = h / 2, span = Math.ceil(Math.hypot(w, h) / c / 2) + 1;
     var field = this.mode === "field";
     var sigma2 = 2 * Math.pow(thetaE * 0.16, 2);
+    var P = this.planes;
 
-    ctx.beginPath();
-    for (var i = -span; i <= span; i++) {
-      for (var j = -span; j <= span; j++) {
-        var x = cx + (i - j) * cs, y = cy + (i + j) * cs;
-        if (x < -half || y < -half || x > w + half || y > h + half) continue;
-        var sx = x, sy = y;
-        if (on) {
-          var dx = x - L.x, dy = y - L.y, r2 = dx * dx + dy * dy;
-          if (r2 < 0.5) r2 = 0.5;
-          var f = 1 - tE2 / r2;
-          sx = L.x + dx * f; sy = L.y + dy * f;
+    // Four screens at the classic angles, overprinted like real inks.
+    var screens = [{ p: P.Y, a: 0, ink: "#e8b628" }, { p: P.C, a: 15, ink: "#3b8fb8" },
+                   { p: P.M, a: 75, ink: "#cf3f63" }, { p: P.K, a: 45, ink: ink }];
+    ctx.globalCompositeOperation = "multiply";
+
+    for (var sI = 0; sI < screens.length; sI++) {
+      var scr = screens[sI], ang = scr.a * Math.PI / 180, ca = Math.cos(ang) * c, sa = Math.sin(ang) * c;
+      var isK = scr.p === P.K;
+      ctx.beginPath();
+      for (var i = -span; i <= span; i++) {
+        for (var j = -span; j <= span; j++) {
+          var x = cx + i * ca - j * sa, y = cy + i * sa + j * ca;
+          if (x < -half || y < -half || x > w + half || y > h + half) continue;
+          var sx = x, sy = y;
+          if (on) {
+            var dx = x - L.x, dy = y - L.y, r2 = dx * dx + dy * dy;
+            if (r2 < 0.5) r2 = 0.5;
+            var f = 1 - tE2 / r2;
+            sx = L.x + dx * f; sy = L.y + dy * f;
+          }
+          var v = this.sample(scr.p, sx, sy);
+          if (field && on) { // the foreground lens galaxy itself (not lensed), a warm elliptical
+            var ddx = x - L.x, ddy = y - L.y, gal = 0.95 * Math.exp(-(ddx * ddx + ddy * ddy) / sigma2);
+            v += isK ? gal * 0.55 : (scr.p === P.Y ? gal * 0.8 : scr.p === P.M ? gal * 0.35 : 0);
+          }
+          v = Math.max(0, Math.min(1, v));
+          if (v < 0.04) continue;
+          var rad = Math.min(maxR, half * 1.25 * Math.sqrt(v));
+          ctx.moveTo(x + rad, y);
+          ctx.arc(x, y, rad, 0, 6.2832);
         }
-        var lum = this.sample(sx, sy);
-        if (field && on) { // the foreground lens galaxy itself (not lensed)
-          var ddx = x - L.x, ddy = y - L.y;
-          lum -= 0.95 * Math.exp(-(ddx * ddx + ddy * ddy) / sigma2);
-        }
-        var v = night ? Math.max(0, lum) : 1 - Math.max(0, Math.min(1, lum));
-        if (v < 0.02) continue;
-        var rad = Math.min(maxR, half * 1.25 * Math.sqrt(v));
-        ctx.moveTo(x + rad, y);
-        ctx.arc(x, y, rad, 0, 6.2832);
       }
+      ctx.fillStyle = scr.ink; ctx.fill();
     }
-    ctx.fillStyle = ink; ctx.fill();
+    ctx.globalCompositeOperation = "source-over";
 
     if (on) { // the Einstein radius, as a dashed critical curve
       ctx.save();
       ctx.strokeStyle = red; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
       ctx.beginPath(); ctx.arc(L.x, L.y, thetaE, 0, 6.2832); ctx.stroke();
       ctx.setLineDash([]); ctx.fillStyle = red;
+      if (this.mode === "art") { ctx.restore(); return; }
       var lx = L.x + thetaE * 0.72 + 4, ly = L.y - thetaE * 0.72 - 4;
       ctx.font = "italic 14px 'Playfair Display', Georgia, serif";
       ctx.fillText("θ", lx, ly);

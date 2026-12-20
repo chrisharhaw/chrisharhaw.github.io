@@ -41,15 +41,17 @@ title: "Christopher Harvey-Hawes"
         <a href="{{ '/research/' | relative_url }}">More about my research →</a></p>
     </div>
 
-    <h2 class="section-title">News</h2>
+    <div class="panel">
+    <h2 class="section-title accent-ochre">News in brief</h2>
     <ul class="news">
       {%- for n in site.data.news limit: 6 %}
       <li><time>{{ n.date }}</time><span>{{ n.text }}</span></li>
       {%- endfor %}
     </ul>
+    </div>
 
     {%- if site.posts.size > 0 %}
-    <h2 class="section-title">Recent writing <a href="{{ '/blog/' | relative_url }}">All posts →</a></h2>
+    <h2 class="section-title accent-blue">Recent writing <a href="{{ '/blog/' | relative_url }}">All posts →</a></h2>
     <ul class="entries">
       {%- for post in site.posts limit: 3 %}
       <li class="entry">
@@ -60,12 +62,15 @@ title: "Christopher Harvey-Hawes"
     </ul>
     {%- endif %}
 
-    <h2 class="section-title">Selected publications <a href="{{ '/publications/' | relative_url }}">All →</a></h2>
+    <h2 class="section-title accent-green">Selected publications <a href="{{ '/publications/' | relative_url }}">All →</a></h2>
     <ul class="entries">
       {%- for p in pubs limit: 3 %}
-      <li class="entry">
-        <a class="entry__title" href="{{ p.url | relative_url }}">{{ p.title }}</a>
-        <p class="entry__meta">{{ p.authors | replace: "C. Harvey-Hawes", "<strong>C. Harvey-Hawes</strong>" }} · <i>{{ p.venue_short }}</i> {{ p.date | date: "%Y" }}</p>
+      <li class="entry entry--art">
+        {% include art.html kind=p.art %}
+        <div>
+          <a class="entry__title" href="{{ p.url | relative_url }}">{{ p.title }}</a>
+          <p class="entry__meta">{{ p.authors | replace: "C. Harvey-Hawes", "<strong>C. Harvey-Hawes</strong>" }} · <i class="venue">{{ p.venue_short }}</i> {{ p.date | date: "%Y" }}</p>
+        </div>
       </li>
       {%- endfor %}
     </ul>
