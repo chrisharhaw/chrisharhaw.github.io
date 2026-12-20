@@ -1,4 +1,4 @@
 {%- comment -%} A small colour-halftone illustration (drawn by herald.js). Params: kind, label, class, cell. {%- endcomment -%}
 <figure class="plate art {{ include.class }}" data-lens="art" data-art="{{ include.kind }}" data-cell="{{ include.cell | default: 2.6 }}" aria-hidden="true">
-  <div class="plate__frame"><canvas></canvas></div>
+  <div class="plate__frame"><canvas width="104" height="104" style="width:100%;max-width:7rem"></canvas></div>
 </figure>
