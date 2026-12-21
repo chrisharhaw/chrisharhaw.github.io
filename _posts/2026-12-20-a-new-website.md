@@ -12,4 +12,4 @@ This blog is where longer pieces will appear: notes on AI safety experiments, wh
 
 If you'd like to collaborate, invite me to give a talk, or just compare notes on AI safety, [send me an email](mailto:chrish-h@hotmail.co.uk).
 
-> *Note to self: this is a starter post. Edit or delete `_posts/2026-12-20-a-new-website.md` and add your own. See the README for how.*
+
