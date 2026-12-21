@@ -11,7 +11,7 @@ redirect_from:
 {%- assign talks = site.talks | sort: "date" | reverse -%}
 <p class="print-only" style="text-align:center">{{ site.author.email }} · {{ site.url | remove: "https://" }}</p>
 <div class="cv-actions">
-  <button class="btn" type="button" data-print>{% include icon.html name="print" %}View as PDF</button>
+  <button class="btn" type="button" data-print>{% include icon.html name="print" %}Print / Save as PDF</button>
   {% if site.links.cv_pdf != "" %}<a class="btn btn--ghost" href="{{ site.links.cv_pdf | relative_url }}">{% include icon.html name="doc" %}Download PDF</a>{% endif %}
 </div>
 
