@@ -35,7 +35,7 @@ links:
   googlescholar: "https://scholar.google.com/citations?user=eX7jGkgAAAAJ&hl=en"
   orcid: "https://orcid.org/0009-0002-6751-2695"
   arxiv: ""              # e.g. "https://arxiv.org/a/harveyhawes_c_1"
-  cv_pdf: ""             # put a PDF in /files and set e.g. "/files/cv.pdf"
+  cv_pdf: "/files/Chris_Harvey_Hawes_CV.pdf"             # put a PDF in /files and set e.g. "/files/cv.pdf"
 
 # Main menu, in order.
 navigation:
