@@ -1,6 +1,6 @@
 ---
 title: "Research"
-deck: "What changes inside a model when it is fine-tuned, and can our tools tell? Plus the physics that came before."
+deck: "What changes inside a model when it is fine-tuned, and can our probes tell? Plus the physics that came before."
 wrapper: "research"
 math: true
 permalink: /research/
@@ -8,10 +8,11 @@ permalink: /research/
 {%- assign cv = site.data.cv -%}
 {%- assign spar = cv.ai_safety | where: "title", "SPAR Research Fellow" | first -%}
 <div class="prose">
-  <p>I work on technical AI safety. Fine-tune a language model and something
-    changes inside it; knowing <i>what</i> changed, and whether our tools can reliably tell, matters if we want
-    to trust what a model has learned. I approach this the way I approached physics: build careful models, test
-    them against ground truth, and look hardest at where they fail.</p>
+  <p>I work on technical AI safety, having transitioned from gravitational physics and cosmology. In general I
+    have pretty broad research interests, but am specifically interested in the relationship between pre- and 
+    post-training, developmental interpretability, and scaleable oversight. Currently I am investigating how 
+    different probes can recontruct the activation difference between base and fine-tuned models in order to catch
+    malicious actions such as implementing backdoors.</p>
 </div>
 
 <h2 class="section-title accent-blue">Current project</h2>
